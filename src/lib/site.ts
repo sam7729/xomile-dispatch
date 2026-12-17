@@ -90,7 +90,7 @@ export type Photo = { src: string; alt: string; credit?: string };
 export const photos: Record<"hero" | "driver" | "office", Photo | null> = {
   hero: { src: "/photos/hero-desert-highway.jpg", alt: "White semi truck with headlights on, driving on a desert highway at dusk" },
   driver: null,
-  office: null,
+  office: { src: "/photos/office.jpg", alt: "Dispatch desk with laptops and headsets lined up by a bright window" },
 };
 
 export const equipment: { title: string; body: string; photo: Photo | null }[] = [
