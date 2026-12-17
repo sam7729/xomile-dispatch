@@ -262,7 +262,7 @@ export default function Home() {
         <section id="contact" className="py-24">
           <div className="mx-auto max-w-6xl px-4">
             <div className="grid overflow-hidden rounded-3xl bg-white shadow-2xl shadow-brand-900/10 ring-1 ring-slate-200 lg:grid-cols-[1fr_1.5fr]">
-              <div className="relative bg-brand-900 p-8 text-white sm:p-10">
+              <div className="relative overflow-hidden bg-brand-900 p-8 text-white sm:p-10">
                 <div aria-hidden className="absolute -right-24 -bottom-24 size-72 rounded-full bg-brand-600/40 blur-3xl" />
                 <div className="relative">
                   <Eyebrow light>Contact</Eyebrow>
