@@ -84,12 +84,12 @@ export const steps = [
   },
 ];
 
-export type Photo = { src: string; alt: string; credit?: string };
+export type Photo = { src: string; alt: string; credit?: string; /** CSS object-position, to keep the subject in frame when cropped */ position?: string };
 
 // Site photos. Put files in public/photos/ and fill these in; null shows a styled placeholder instead.
 export const photos: Record<"hero" | "driver" | "office", Photo | null> = {
   hero: { src: "/photos/hero-desert-highway.jpg", alt: "White semi truck with headlights on, driving on a desert highway at dusk" },
-  driver: null,
+  driver: { src: "/photos/driver-dog.jpg", alt: "Curly brown dog looking out the window of a blue semi truck cab", position: "30% 50%" },
   office: { src: "/photos/office.jpg", alt: "Dispatch desk with laptops and headsets lined up by a bright window" },
 };
 

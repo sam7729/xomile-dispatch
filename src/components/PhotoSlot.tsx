@@ -15,6 +15,7 @@ export function PhotoSlot({ photo, sizes, priority = false, className = "" }: {
     );
   }
   return (
-    <Image src={photo.src} alt={photo.alt} fill sizes={sizes} preload={priority} className={`object-cover ${className}`} />
+    <Image src={photo.src} alt={photo.alt} fill sizes={sizes} preload={priority} className={`object-cover ${className}`}
+      style={photo.position ? { objectPosition: photo.position } : undefined} />
   );
 }
