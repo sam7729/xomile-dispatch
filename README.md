@@ -11,8 +11,7 @@ Business details (phone, email, address, hours, price) and all page copy are in 
 The FAQ there feeds both the visible FAQ section and the FAQ structured data, so they always match.
 Also update `public/llms.txt` if business details change.
 
-Before launch, replace the placeholders marked `TODO` in `src/lib/site.ts` (phone number and street address) and
-the `[to be added]` parts of the Privacy Policy and Terms (`src/app/privacy`, `src/app/terms`).
+Before launch, fill in the `[to be added]` parts of the Privacy Policy and Terms (`src/app/privacy`, `src/app/terms`).
 
 ## Running locally
 

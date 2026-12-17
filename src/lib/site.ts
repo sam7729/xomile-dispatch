@@ -5,14 +5,13 @@ export const site = {
   legalName: "Xomile Dispatch LLC",
   url: "https://xomile.com",
   email: "dispatch@xomile.com",
-  // TODO: confirm the public phone number before launch.
-  phone: { display: "(000) 000-0000", tel: "+10000000000" },
+  phone: { display: "(480) 689-7471", tel: "+14806897471" },
   address: {
-    // Mailing address only (no walk-ins). TODO: confirm street and city.
-    street: "Street address, Suite 180",
-    city: "City",
+    // Mailing address only (no walk-ins).
+    street: "15505 N Scottsdale Rd, Suite 180",
+    city: "Scottsdale",
     region: "AZ",
-    postalCode: "00000",
+    postalCode: "85254",
     country: "US",
   },
   hours: {
