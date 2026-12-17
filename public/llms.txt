@@ -1,0 +1,25 @@
+# Xomile Dispatch
+
+> Truck dispatch service for US owner-operators and small fleets. Flat $250 per truck per week, no percentage of gross, no setup fee, no long-term contract (cancel anytime with 7 days' notice). Operated by Xomile Dispatch LLC, Arizona.
+
+## Services
+- Load search and booking on DAT and Truckstop, only with the driver's approval
+- Rate negotiation with brokers
+- Carrier packets, rate confirmations and broker paperwork
+- Route and reload planning around home time and hours of service
+- Check calls and broker updates
+- Weekly summary emailed every Friday
+
+## Details
+- Service area: the 48 contiguous US states
+- Equipment: dry van, reefer, flatbed, step deck, power only, box truck
+- Billing: every Friday by ACH, Zelle or card
+- Requirements: active MC and USDOT authority, certificate of insurance, W-9, signed dispatch agreement, Notice of Assignment if factoring
+- Hours: Monday–Saturday, 7am–7pm Arizona time (MST, UTC−7)
+- Languages: English, Uzbek, Russian
+- Email: dispatch@xomile.com
+
+## Pages
+- [Home](https://xomile.com/): services, how it works, equipment, pricing, requirements, FAQ, contact
+- [Privacy Policy](https://xomile.com/privacy)
+- [Terms of Service](https://xomile.com/terms)
