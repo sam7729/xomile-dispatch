@@ -88,18 +88,18 @@ export type Photo = { src: string; alt: string; credit?: string };
 
 // Site photos. Put files in public/photos/ and fill these in; null shows a styled placeholder instead.
 export const photos: Record<"hero" | "driver" | "office", Photo | null> = {
-  hero: null,
+  hero: { src: "/photos/hero-desert-highway.jpg", alt: "White semi truck with headlights on, driving on a desert highway at dusk" },
   driver: null,
   office: null,
 };
 
 export const equipment: { title: string; body: string; photo: Photo | null }[] = [
-  { title: "Dry van", body: "53' dry vans for general freight.", photo: null },
-  { title: "Reefer", body: "Temperature-controlled freight, produce and food.", photo: null },
-  { title: "Flatbed", body: "Building materials, steel and machinery.", photo: null },
+  { title: "Dry van", body: "53' dry vans for general freight.", photo: { src: "/photos/dry-van.jpg", alt: "Semi truck pulling a white dry van trailer on a highway at sunset" } },
+  { title: "Reefer", body: "Temperature-controlled freight, produce and food.", photo: { src: "/photos/reefer.jpg", alt: "Semi truck with a refrigerated trailer at a warehouse loading dock at dusk" } },
+  { title: "Flatbed", body: "Building materials, steel and machinery.", photo: { src: "/photos/flatbed.jpg", alt: "Semi truck hauling steel beams strapped to a flatbed trailer" } },
   { title: "Step deck", body: "Taller freight that needs a lower deck.", photo: null },
   { title: "Power only", body: "Pulling pre-loaded trailers for shippers and brokers.", photo: null },
-  { title: "Box truck", body: "Straight trucks and box trucks with their own authority.", photo: null },
+  { title: "Box truck", body: "Straight trucks and box trucks with their own authority.", photo: { src: "/photos/box-truck.jpg", alt: "White box truck parked beside a warehouse" } },
 ];
 
 export const pricingIncludes = [

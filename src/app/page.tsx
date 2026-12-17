@@ -45,7 +45,7 @@ export default function Home() {
       <main id="main">
         {/* Hero */}
         <section id="top" className="relative isolate overflow-hidden bg-brand-900 text-white">
-          <PhotoSlot photo={photos.hero} sizes="100vw" priority className="-z-10" />
+          <PhotoSlot photo={photos.hero} sizes="100vw" priority className="-z-10 object-[72%_center]" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/95 via-brand-900/80 to-brand-900/30" />
           <div className="mx-auto max-w-6xl px-4 pt-20 pb-28 sm:pt-28 sm:pb-36">
             <div className="max-w-2xl">
