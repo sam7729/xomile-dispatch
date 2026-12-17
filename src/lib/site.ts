@@ -84,13 +84,22 @@ export const steps = [
   },
 ];
 
-export const equipment = [
-  { title: "Dry van", body: "53' dry vans for general freight." },
-  { title: "Reefer", body: "Temperature-controlled freight, produce and food." },
-  { title: "Flatbed", body: "Building materials, steel and machinery." },
-  { title: "Step deck", body: "Taller freight that needs a lower deck." },
-  { title: "Power only", body: "Pulling pre-loaded trailers for shippers and brokers." },
-  { title: "Box truck", body: "Straight trucks and box trucks with their own authority." },
+export type Photo = { src: string; alt: string; credit?: string };
+
+// Site photos. Put files in public/photos/ and fill these in; null shows a styled placeholder instead.
+export const photos: Record<"hero" | "driver" | "office", Photo | null> = {
+  hero: null,
+  driver: null,
+  office: null,
+};
+
+export const equipment: { title: string; body: string; photo: Photo | null }[] = [
+  { title: "Dry van", body: "53' dry vans for general freight.", photo: null },
+  { title: "Reefer", body: "Temperature-controlled freight, produce and food.", photo: null },
+  { title: "Flatbed", body: "Building materials, steel and machinery.", photo: null },
+  { title: "Step deck", body: "Taller freight that needs a lower deck.", photo: null },
+  { title: "Power only", body: "Pulling pre-loaded trailers for shippers and brokers.", photo: null },
+  { title: "Box truck", body: "Straight trucks and box trucks with their own authority.", photo: null },
 ];
 
 export const pricingIncludes = [

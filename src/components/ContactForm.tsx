@@ -7,7 +7,7 @@ import { clean, equipmentOptions, validate, type ContactInput, type FieldErrors 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const input =
-  "mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30 aria-[invalid=true]:border-red-500";
+  "mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 focus:bg-white text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30 aria-[invalid=true]:border-red-500";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -79,7 +79,7 @@ export function ContactForm() {
   );
 
   return (
-    <form noValidate onSubmit={onSubmit} className="relative grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} className="relative grid gap-4 sm:grid-cols-2">
       {field("name", "Full name", { required: true, autoComplete: "name", maxLength: 100 })}
       {field("phone", "Phone", { required: true, type: "tel", autoComplete: "tel", maxLength: 30 })}
       {field("email", "Email", { required: true, type: "email", autoComplete: "email", maxLength: 200 })}
@@ -119,7 +119,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="w-full rounded-lg bg-accent-400 px-6 py-3 font-semibold text-brand-900 hover:bg-accent-500 disabled:opacity-60 sm:w-auto"
+          className="w-full rounded-full bg-accent-400 px-7 py-3.5 font-semibold text-brand-900 transition hover:bg-accent-500 disabled:opacity-60 sm:w-auto"
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>
