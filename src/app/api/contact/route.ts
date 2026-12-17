@@ -1,5 +1,8 @@
 import { Resend } from "resend";
-import { clean, validate } from "@/lib/contact";
+import { clean, validate, type ServerErrorCode } from "@/lib/contact";
+import { isLocale } from "@/i18n/config";
+
+const languageInEnglish = { en: "English", uz: "Uzbek", ru: "Russian" } as const;
 import { site } from "@/lib/site";
 
 // Simple in-memory rate limit: 5 submissions per IP per 10 minutes.
@@ -20,23 +23,22 @@ function rateLimited(ip: string, now: number) {
   return recent.length > MAX_PER_WINDOW;
 }
 
+const fail = (code: ServerErrorCode, status: number) => Response.json({ ok: false, code }, { status });
+
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (rateLimited(ip, Date.now())) {
-    return Response.json(
-      { ok: false, error: "Too many messages. Please wait a few minutes or call us." },
-      { status: 429 },
-    );
+    return fail("rateLimited", 429);
   }
 
   let raw: Record<string, unknown>;
   try {
     raw = await request.json();
   } catch {
-    return Response.json({ ok: false, error: "Invalid request." }, { status: 400 });
+    return fail("invalid", 400);
   }
 
   // Honeypot: real visitors never fill the hidden "company" field.
@@ -53,12 +55,10 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("Contact form: RESEND_API_KEY is not set; message not sent.");
-    return Response.json(
-      { ok: false, error: `Our form is not working right now. Please call ${site.phone.display} or email ${site.email}.` },
-      { status: 503 },
-    );
+    return fail("unavailable", 503);
   }
 
+  const lang = typeof raw.lang === "string" && isLocale(raw.lang) ? raw.lang : "en";
   const rows: [string, string][] = [
     ["Name", data.name],
     ["Phone", data.phone],
@@ -67,6 +67,7 @@ export async function POST(request: Request) {
     ["Trucks", data.trucks],
     ["Equipment", data.equipment],
     ["Message", data.message || "—"],
+    ["Site language", languageInEnglish[lang]],
   ];
 
   try {
@@ -75,7 +76,7 @@ export async function POST(request: Request) {
       from: process.env.FROM_EMAIL || "Xomile Dispatch <onboarding@resend.dev>",
       to: process.env.FORM_TO_EMAIL || site.email,
       replyTo: data.email,
-      subject: `New dispatch inquiry: ${data.name} (${data.trucks} truck${data.trucks === "1" ? "" : "s"}, ${data.equipment})`,
+      subject: `${lang === "en" ? "" : `[${lang.toUpperCase()}] `}New dispatch inquiry: ${data.name} (${data.trucks} truck${data.trucks === "1" ? "" : "s"}, ${data.equipment})`,
       text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
       html: `<table>${rows
         .map(([k, v]) => `<tr><th align="left" valign="top">${k}</th><td style="white-space:pre-wrap">${escape(v)}</td></tr>`)
@@ -84,10 +85,7 @@ export async function POST(request: Request) {
     if (error) throw new Error(error.message);
   } catch (err) {
     console.error("Contact form: email send failed", err);
-    return Response.json(
-      { ok: false, error: `We couldn't send your message. Please call ${site.phone.display} or email ${site.email}.` },
-      { status: 502 },
-    );
+    return fail("sendFailed", 502);
   }
 
   return Response.json({ ok: true });

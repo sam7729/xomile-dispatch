@@ -1,5 +1,6 @@
 // Shared validation for the contact form (used by the browser and the server).
 
+/** Values sent by the form (always English, so emails read the same whatever the site language). */
 export const equipmentOptions = [
   "Dry van",
   "Reefer",
@@ -20,7 +21,11 @@ export type ContactInput = {
   message: string;
 };
 
-export type FieldErrors = Partial<Record<keyof ContactInput, string>>;
+/** Fields that failed validation. The page shows the message for each in the visitor's language. */
+export type FieldErrors = Partial<Record<keyof ContactInput, true>>;
+
+/** Error codes the server can return; translated on the page. */
+export type ServerErrorCode = "rateLimited" | "unavailable" | "sendFailed" | "invalid";
 
 const limits: Record<keyof ContactInput, number> = {
   name: 100,
@@ -48,14 +53,13 @@ export function clean(raw: Record<string, unknown>): ContactInput {
 
 export function validate(d: ContactInput): FieldErrors {
   const e: FieldErrors = {};
-  if (d.name.length < 2) e.name = "Please enter your name.";
-  if (d.phone.replace(/\D/g, "").length < 10) e.phone = "Please enter a phone number with area code.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) e.email = "Please enter a valid email address.";
-  if (d.mcNumber && !/^(MC[-\s]?)?\d{4,8}$/i.test(d.mcNumber))
-    e.mcNumber = "MC number should be 4–8 digits.";
+  if (d.name.length < 2) e.name = true;
+  if (d.phone.replace(/\D/g, "").length < 10) e.phone = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) e.email = true;
+  if (d.mcNumber && !/^(MC[-\s]?)?\d{4,8}$/i.test(d.mcNumber)) e.mcNumber = true;
   const n = Number(d.trucks);
-  if (!Number.isInteger(n) || n < 1 || n > 500) e.trucks = "Enter the number of trucks (1 or more).";
+  if (!Number.isInteger(n) || n < 1 || n > 500) e.trucks = true;
   if (!(equipmentOptions as readonly string[]).includes(d.equipment))
-    e.equipment = "Please choose your equipment type.";
+    e.equipment = true;
   return e;
 }

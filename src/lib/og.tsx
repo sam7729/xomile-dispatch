@@ -1,11 +1,13 @@
 import { ImageResponse } from "next/og";
-import { site } from "@/lib/site";
+import { fmt, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { site } from "./site";
 
-export const alt = `${site.name}: truck dispatch for owner-operators, ${site.price.display} per truck per week`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const ogSize = { width: 1200, height: 630 };
 
-export default function Image() {
+/** Social preview image (Open Graph and Twitter) in the given language. */
+export function ogImage(locale: Locale) {
+  const t = getDictionary(locale).meta;
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#0b1736", color: "white" }}>
@@ -17,10 +19,10 @@ export default function Image() {
           </svg>
           {site.name}
         </div>
-        <div style={{ marginTop: 48, fontSize: 72, fontWeight: 700, lineHeight: 1.1 }}>{`Truck dispatch for a flat ${site.price.display} a week`}</div>
-        <div style={{ marginTop: 32, fontSize: 32, color: "#cbd5e1" }}>Owner-operators and small fleets · 48 states · No percentage, no contract</div>
+        <div style={{ marginTop: 48, fontSize: locale === "en" ? 72 : 62, fontWeight: 700, lineHeight: 1.1 }}>{fmt(t.ogTitle, { price: site.price.display })}</div>
+        <div style={{ marginTop: 32, fontSize: 30, color: "#cbd5e1" }}>{t.ogSubtitle}</div>
       </div>
     ),
-    size,
+    ogSize,
   );
 }

@@ -25,7 +25,7 @@ export default function Terms() {
       </p>
       <h2>Fees and billing</h2>
       <p>
-        Our fee is {site.price.display} {site.price.unit}. There is no setup fee. We bill every Friday, and you can pay
+        Our fee is {site.price.display} per truck, per week. There is no setup fee. We bill every Friday, and you can pay
         by ACH, Zelle or card.
       </p>
       <h2>Cancellation</h2>

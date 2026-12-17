@@ -1,18 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { clean, equipmentOptions, validate, type ContactInput, type FieldErrors } from "@/lib/contact";
+import { fmt, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { clean, equipmentOptions, validate, type ContactInput, type FieldErrors, type ServerErrorCode } from "@/lib/contact";
+import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const input =
   "mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 focus:bg-white text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30 aria-[invalid=true]:border-red-500";
 
-export function ContactForm() {
+export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary["form"] }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState("");
+  const contactVars = { phone: site.phone.display, email: site.email };
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -31,19 +36,19 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(raw),
+        body: JSON.stringify({ ...raw, lang: locale }),
       });
-      const body = await res.json().catch(() => ({}));
+      const body: { ok?: boolean; errors?: FieldErrors; code?: ServerErrorCode } = await res.json().catch(() => ({}));
       if (res.ok && body.ok) {
         setStatus("sent");
         form.reset();
         return;
       }
       if (body.errors) setErrors(body.errors);
-      setMessage(body.error ?? "Something went wrong. Please call or email us.");
+      setMessage(body.code ? fmt(t.server[body.code], contactVars) : t.server.generic);
       setStatus("error");
     } catch {
-      setMessage("Network error. Please check your connection, or call or email us.");
+      setMessage(t.server.network);
       setStatus("error");
     }
   }
@@ -52,8 +57,8 @@ export function ContactForm() {
     return (
       <div role="status" className="rounded-2xl border border-green-200 bg-green-50 p-8 text-center">
         <CheckCircle2 aria-hidden className="mx-auto size-10 text-green-600" />
-        <p className="mt-3 text-lg font-semibold text-slate-900">Thanks! Your message was sent.</p>
-        <p className="mt-1 text-slate-700">A dispatcher will contact you during business hours.</p>
+        <p className="mt-3 text-lg font-semibold text-slate-900">{t.sentTitle}</p>
+        <p className="mt-1 text-slate-700">{t.sentBody}</p>
       </div>
     );
   }
@@ -72,22 +77,22 @@ export function ContactForm() {
         aria-describedby={errors[name] ? `cf-${name}-error` : undefined}
         {...props}
       />
-      {errors[name] && (
-        <p id={`cf-${name}-error`} className="mt-1 text-sm text-red-600">{errors[name]}</p>
+      {errors[name] && name in t.errors && (
+        <p id={`cf-${name}-error`} className="mt-1 text-sm text-red-600">{t.errors[name as keyof typeof t.errors]}</p>
       )}
     </div>
   );
 
   return (
     <form noValidate onSubmit={onSubmit} className="relative grid gap-4 sm:grid-cols-2">
-      {field("name", "Full name", { required: true, autoComplete: "name", maxLength: 100 })}
-      {field("phone", "Phone", { required: true, type: "tel", autoComplete: "tel", maxLength: 30 })}
-      {field("email", "Email", { required: true, type: "email", autoComplete: "email", maxLength: 200 })}
-      {field("mcNumber", "MC number", { inputMode: "numeric", maxLength: 20, placeholder: "Optional" })}
-      {field("trucks", "Number of trucks", { required: true, type: "number", min: 1, max: 500, inputMode: "numeric" })}
+      {field("name", t.name, { required: true, autoComplete: "name", maxLength: 100 })}
+      {field("phone", t.phone, { required: true, type: "tel", autoComplete: "tel", maxLength: 30 })}
+      {field("email", t.email, { required: true, type: "email", autoComplete: "email", maxLength: 200 })}
+      {field("mcNumber", t.mcNumber, { inputMode: "numeric", maxLength: 20, placeholder: t.optional })}
+      {field("trucks", t.trucks, { required: true, type: "number", min: 1, max: 500, inputMode: "numeric" })}
       <div>
         <label htmlFor="cf-equipment" className="text-sm font-medium text-slate-800">
-          Equipment type<span className="text-red-600"> *</span>
+          {t.equipment}<span className="text-red-600"> *</span>
         </label>
         <select
           id="cf-equipment"
@@ -97,15 +102,16 @@ export function ContactForm() {
           aria-invalid={errors.equipment ? true : undefined}
           aria-describedby={errors.equipment ? "cf-equipment-error" : undefined}
         >
-          <option value="" disabled>Choose one</option>
-          {equipmentOptions.map((o) => <option key={o}>{o}</option>)}
+          <option value="" disabled>{t.choose}</option>
+          {equipmentOptions.map((o) => (
+            <option key={o} value={o}>{o === "Other" ? t.other : o}</option>
+          ))}
         </select>
-        {errors.equipment && <p id="cf-equipment-error" className="mt-1 text-sm text-red-600">{errors.equipment}</p>}
+        {errors.equipment && <p id="cf-equipment-error" className="mt-1 text-sm text-red-600">{t.errors.equipment}</p>}
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="cf-message" className="text-sm font-medium text-slate-800">Message</label>
-        <textarea id="cf-message" name="message" rows={4} maxLength={2000} className={input}
-          placeholder="Your lanes, home base, anything we should know" />
+        <label htmlFor="cf-message" className="text-sm font-medium text-slate-800">{t.message}</label>
+        <textarea id="cf-message" name="message" rows={4} maxLength={2000} className={input} placeholder={t.messagePlaceholder} />
       </div>
       {/* Honeypot field, hidden from people and screen readers */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -121,11 +127,11 @@ export function ContactForm() {
           disabled={status === "sending"}
           className="w-full rounded-full bg-accent-400 px-7 py-3.5 font-semibold text-brand-900 transition hover:bg-accent-500 disabled:opacity-60 sm:w-auto"
         >
-          {status === "sending" ? "Sending…" : "Send message"}
+          {status === "sending" ? t.sending : t.submit}
         </button>
         <p className="mt-3 text-xs text-slate-500">
-          By sending this form you agree to be contacted about dispatch services. See our{" "}
-          <a href="/privacy" className="underline">Privacy Policy</a>.
+          {t.consent}{" "}
+          <Link href="/privacy" hrefLang="en" className="underline">{t.privacyLink}</Link>.
         </p>
       </div>
     </form>

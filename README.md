@@ -7,11 +7,17 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 
 ## Editing content
 
-Business details (phone, email, address, hours, price) and all page copy are in `src/lib/site.ts`.
-The FAQ there feeds both the visible FAQ section and the FAQ structured data, so they always match.
-Also update `public/llms.txt` if business details change.
+The site is in three languages: English at `/`, Uzbek (Latin script) at `/uz` and Russian at `/ru`.
+A language menu in the header switches between them.
 
-Before launch, fill in the `[to be added]` parts of the Privacy Policy and Terms (`src/app/privacy`, `src/app/terms`).
+- **Page text:** `src/i18n/dictionaries/en.ts`, `uz.ts` and `ru.ts`. All three have the same structure, so change
+  the same line in each. Keep placeholders such as `{price}` and `{phone}` as they are.
+- **Business details** that are the same in every language (phone, email, address, price, photos):
+  `src/lib/site.ts`.
+- The FAQ in each dictionary feeds both the visible FAQ and that page's structured data, so they always match.
+- The Privacy Policy and Terms (`src/app/(en)/privacy`, `src/app/(en)/terms`) are English only. Fill in their
+  `[to be added]` parts after legal review.
+- Also update `public/llms.txt` if business details change.
 
 ## Running locally
 

@@ -1,10 +1,13 @@
+import { getDictionary } from "@/i18n/dictionaries";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
+// Legal pages are English only for now.
 export function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
+  const t = getDictionary("en");
   return (
     <>
-      <Header home={false} />
+      <Header locale="en" t={{ nav: t.nav, header: t.header }} home={false} />
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-16">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">{title}</h1>
         <p className="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">
@@ -14,7 +17,7 @@ export function LegalPage({ title, children }: { title: string; children: React.
           {children}
         </div>
       </main>
-      <Footer />
+      <Footer t={t} />
     </>
   );
 }

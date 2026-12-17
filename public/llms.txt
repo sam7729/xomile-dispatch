@@ -22,6 +22,8 @@
 - Mailing address: 15505 N Scottsdale Rd, Suite 180, Scottsdale, AZ 85254
 
 ## Pages
-- [Home](https://xomile.com/): services, how it works, equipment, pricing, requirements, FAQ, contact
+- [Home, English](https://xomile.com/): services, how it works, equipment, pricing, requirements, FAQ, contact
+- [Home, Uzbek](https://xomile.com/uz): the same page in Uzbek (Latin script)
+- [Home, Russian](https://xomile.com/ru): the same page in Russian
 - [Privacy Policy](https://xomile.com/privacy)
 - [Terms of Service](https://xomile.com/terms)

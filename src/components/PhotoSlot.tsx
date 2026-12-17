@@ -3,8 +3,8 @@ import type { Photo } from "@/lib/site";
 import { LogoMark } from "./Logo";
 
 /** Shows a photo filling its parent, or a branded placeholder if no photo is set yet. */
-export function PhotoSlot({ photo, sizes, priority = false, className = "" }: {
-  photo: Photo | null; sizes: string; priority?: boolean; className?: string;
+export function PhotoSlot({ photo, alt, sizes, priority = false, className = "" }: {
+  photo: Photo | null; alt: string; sizes: string; priority?: boolean; className?: string;
 }) {
   if (!photo) {
     return (
@@ -15,7 +15,7 @@ export function PhotoSlot({ photo, sizes, priority = false, className = "" }: {
     );
   }
   return (
-    <Image src={photo.src} alt={photo.alt} fill sizes={sizes} preload={priority} className={`object-cover ${className}`}
+    <Image src={photo.src} alt={alt} fill sizes={sizes} preload={priority} className={`object-cover ${className}`}
       style={photo.position ? { objectPosition: photo.position } : undefined} />
   );
 }
